@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Letter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bgMusic" loop>
+    <!-- Ganti song.mp3 dengan file lagu kamu nanti -->
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <section id="opening" class="screen active">
+    <div class="letter-card">
+      <div class="stamp">♡</div>
+      <h1>Untuk Kamu</h1>
+      <p>Aku punya sesuatu yang cuma bisa dibuka oleh orang spesial.</p>
+      <button onclick="goToPasscode()">Open Letter</button>
+    </div>
+  </section>
+
+  <section id="passcode" class="screen">
+    <div class="glass-card">
+      <h2>Masukkan Kode Rahasia</h2>
+      <p class="hint">Hint: tanggal spesial kita 💌</p>
+
+      <input id="codeInput" type="password" placeholder="Contoh: 1208" maxlength="8" />
+      <button onclick="checkCode()">Unlock</button>
+
+      <p id="wrongText" class="wrong"></p>
+    </div>
+  </section>
+
+  <section id="main" class="screen">
+    <nav>
+      <button onclick="showPage('letterPage')">Letter</button>
+      <button onclick="showPage('galleryPage')">Gallery</button>
+      <button onclick="showPage('questionPage')">Questions</button>
+      <button onclick="showPage('gamePage')">Game</button>
+    </nav>
+
+    <div id="letterPage" class="page active-page">
+      <div class="main-card">
+        <h1>Hai, Sayang 🤍</h1>
+        <p>
+          Kalau kamu berhasil buka ini, berarti kamu masih inget tanggal spesial kita.
+          Aku cuma mau bilang, terima kasih sudah hadir dan jadi bagian penting dalam hidupku.
+        </p>
+        <p>
+          Semoga hubungan ini selalu punya alasan buat bertahan, tertawa, dan tumbuh bareng.
+          Aku sayang kamu, lebih dari yang bisa aku tulis di halaman kecil ini.
+        </p>
+      </div>
+    </div>
+
+    <div id="galleryPage" class="page">
+      <h2>Our Little Memories</h2>
+      <div class="polaroid-heart">
+        <div class="polaroid rotate-left"><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80"><span>Memory 1</span></div>
+        <div class="polaroid rotate-right"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80"><span>Memory 2</span></div>
+        <div class="polaroid rotate-left"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80"><span>Memory 3</span></div>
+        <div class="polaroid rotate-right"><img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=500&q=80"><span>Memory 4</span></div>
+        <div class="polaroid rotate-left"><img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=500&q=80"><span>Memory 5</span></div>
+        <div class="polaroid rotate-right"><img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=500&q=80"><span>Memory 6</span></div>
+      </div>
+    </div>
+
+    <div id="questionPage" class="page">
+      <div class="main-card">
+        <h2>Pertanyaan Buat Kamu</h2>
+        <div id="questionBox" class="question-box">
+          Apa hal pertama yang kamu ingat tentang kita?
+        </div>
+        <button onclick="nextQuestion()">Next Question</button>
+      </div>
+    </div>
+
+    <div id="gamePage" class="page">
+      <div class="main-card">
+        <h2>Mini Game: Catch My Heart</h2>
+        <p>Klik hati sebanyak mungkin dalam 15 detik.</p>
+        <div class="score">Score: <span id="score">0</span></div>
+        <button onclick="startGame()">Start Game</button>
+        <div id="gameArea"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
